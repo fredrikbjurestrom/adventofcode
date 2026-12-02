@@ -4,17 +4,20 @@ __pycache__
 
 .vscode
 
-# Build results
-[Dd]ebug/
-[Dd]ebugPublic/
-[Rr]elease/
-[Rr]eleases/
-x64/
-x86/
-bld/
-[Bb]in/
-[Oo]bj/
-[Oo]ut/
-msbuild.log
-msbuild.err
-msbuild.wrn
+# C# build results
+cs/**/[Dd]ebug/
+cs/**/[Dd]ebugPublic/
+cs/**/[Rr]elease/
+cs/**/[Rr]eleases/
+cs/**/x64/
+cs/**/x86/
+cs/**/bld/
+cs/**/[Bb]in/
+cs/**/[Oo]bj/
+cs/**/[Oo]ut/
+cs/**/msbuild.log
+cs/**/msbuild.err
+cs/**/msbuild.wrn
+
+# Rust build results
+target/
