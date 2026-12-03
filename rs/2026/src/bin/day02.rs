@@ -1,7 +1,10 @@
-const INPUT: &str = include_str!("../../inputs/day02.txt");
+use std::cmp::Reverse;
 
-fn solve(input: &str) -> Result<usize, String> {
-    let waypoints = "roygbv".repeat(input.len());
+const INPUT: &str = include_str!("../../inputs/day02.txt");
+const COLOURS: &str = "roygbv";
+
+fn part1(input: &str) -> Result<usize, String> {
+    let waypoints = COLOURS.repeat(input.len());
 
     let mut pos = 0;
     for c in input.chars() {
@@ -14,8 +17,19 @@ fn solve(input: &str) -> Result<usize, String> {
     Ok(pos)
 }
 
+fn sort(input: &str) -> String {
+    let mut chars: Vec<char> = input.chars().collect();
+    chars.sort_by_key(|&c| Reverse(COLOURS.find(c).map(|i| if i == 0 { 7 } else { i })));
+    chars.into_iter().collect()
+}
+
+fn part2(input: &str) -> Result<usize, String> {
+    part1(&sort(input))
+}
+
 fn main() -> Result<(), String> {
-    println!("Part 1: {}", solve(INPUT)?);
+    println!("Part 1: {}", part1(INPUT)?);
+    println!("Part 2: {}", part2(INPUT)?);
 
     Ok(())
 }
@@ -34,7 +48,25 @@ mod tests {
         ];
 
         for (program, expected) in cases {
-            assert_eq!(solve(program), Ok(expected), "program: {program}");
+            assert_eq!(part1(program), Ok(expected), "program: {program}");
+        }
+    }
+
+    #[test]
+    fn sort_example() {
+        assert_eq!(sort("vrvbvg"), "rvvvbg");
+    }
+
+    #[test]
+    fn part2_example() {
+        let cases = [
+            ("vrvbvg", 33),
+            ("groovyyoyo", 55),
+            ("roygbvroygbvroygbv", 103),
+        ];
+
+        for (program, expected) in cases {
+            assert_eq!(part2(program), Ok(expected), "program: {program}");
         }
     }
 }
